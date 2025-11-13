@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@import url('https://use.typekit.net/kzh8rtz.css'); /* OCR-B + Neue Haas Grotesk Display from Adobe Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@300&display=swap'); /* Spectral Light */
+
+/* Note: Neue Haas Grotesk Display 45 Light should be included in your Adobe Fonts kit (kzh8rtz.css) */
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Spectral', serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use Neue Haas Grotesk */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'neue-haas-grotesk-display', system-ui, sans-serif;
+  font-weight: 300;
+}
+
+/* Custom cursor crosshair effect */
+.crosshair-cursor {
+  cursor: crosshair;
+}
+
+/* Ensure grid items align perfectly */
+.grid > * {
+  min-width: 0;
+}
+
+/* Fix grid alignment with borders */
+.grid {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.grid > * {
+  box-sizing: border-box;
+}
+
+/* Perfect table alignment for product grid */
+table {
+  border-spacing: 0 !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+table td {
+  padding: 0 !important;
+  margin: 0 !important;
+  border-spacing: 0 !important;
+  vertical-align: top;
+}
+
+table tr {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+table tbody {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+table colgroup col {
+  width: 25% !important;
+}
+
+/* Perfect grid alignment - ensure grid extends to exact edge */
+[style*="gridTemplateColumns"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+[style*="gridTemplateColumns"] > * {
+  box-sizing: border-box !important;
+}
+
+/* Archive grid overlay effect - REMOVED */
+
+/* Scan line animation */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scan-line {
+  animation: scan 2s linear infinite;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* Typing indicator */
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1s step-start infinite;
+}
+
